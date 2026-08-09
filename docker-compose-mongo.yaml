@@ -1,0 +1,44 @@
+services:
+  mongo:
+    container_name: mongodb
+    image: mongo:4.4.18
+    #command: ["mongod", "--net.compression.compressors=snappy"]
+    networks:
+      - mongodb-network
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/var/lib/mongodb
+      - mongodb-logs:/var/log/mongodb
+    #environment:
+    #  MONGO_INITDB_ROOT_USERNAME: root
+    #  MONGO_INITDB_ROOT_PASSWORD: example
+
+  mongo-express:
+    container_name: mongo_express
+    image: mongo-express
+    networks:
+      - mongodb-network
+    restart: always
+    ports:
+      - 27020:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017
+      ME_CONFIG_BASICAUTH_ENABLED: false
+  #    ME_CONFIG_BASICAUTH_USERNAME: mongoexpressuser
+  #    ME_CONFIG_BASICAUTH_PASSWORD: mongoexpresspass
+
+volumes:
+  mongodb-data: {}
+    #driver: local
+    #name: mongo-data
+  mongodb-logs: {}
+    #driver: local
+    #name: mongo-logs
+
+networks:
+  mongodb-network:
+    #driver: bridge
+    #name: mongo-network
+

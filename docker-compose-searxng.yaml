@@ -1,0 +1,49 @@
+# Read the documentation before using the `docker-compose.yml` file:
+# https://docs.searxng.org/admin/installation-docker.html
+# Run the following to copy the settings inside the container and
+# be able to use OpenWebUI 
+# - docker cp settings.yml searxng-core:/usr/local/searxng/searx/settings.yml
+
+name: searxng
+
+services:
+  core:
+    container_name: searxng-core
+    image: docker.io/searxng/searxng:latest
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"
+    networks:
+      - searxng
+    restart: always
+    ports:
+      - 8181:8080
+    env_file: ./.env
+    volumes:
+      - ./core-config/:/etc/searxng/:Z
+      - core-data:/var/cache/searxng/
+      - settings.yml:/usr/local/searxng/searx/settings.yml
+
+  valkey:
+    container_name: searxng-valkey
+    image: docker.io/valkey/valkey:9-alpine
+    command: valkey-server --save 30 1 --loglevel warning
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"
+    volumes:
+      - valkey-data:/data/
+
+networks:
+  searxng:
+
+volumes:
+  core-data:
+  valkey-data:
+
+
