@@ -1,0 +1,11 @@
+services:
+  openproject:
+    image: openproject/openproject:17
+    container_name: openproject
+    ports:
+      - "8282:80"  # <Exposed port:Internal port>
+    env_file: ./.openproject-env # Remember to populate and rename the template
+    volumes:
+      - ./volumes/openproject/pgdata:/var/openproject/pgdata
+      - ./volumes/openproject/assets:/var/openproject/assets
+

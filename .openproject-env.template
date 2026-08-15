@@ -1,0 +1,9 @@
+# You can use your own password within the double quotes
+SECRET_KEY_BASE="<your-secret-key-base>"
+# Or you can use this line to generate something random
+#SECRET_KEY_BASE="$(openssl rand -hex 64)"
+
+OPENPROJECT_HOST__NAME=localhost:8282
+OPENPROJECT_HTTPS=false
+OPENPROJECT_DEFAULT__LANGUAGE=en
+

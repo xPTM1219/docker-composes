@@ -1,3 +1,5 @@
 core-config/
 searxng/
+volumes/
+.openproject-env
 
