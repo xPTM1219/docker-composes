@@ -9,8 +9,8 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - mongodb-data:/var/lib/mongodb
-      - mongodb-logs:/var/log/mongodb
+      - ./volumes/mongodb-data:/var/lib/mongodb
+      - ./volumes/mongodb-logs:/var/log/mongodb
     #environment:
     #  MONGO_INITDB_ROOT_USERNAME: root
     #  MONGO_INITDB_ROOT_PASSWORD: example
@@ -28,14 +28,6 @@ services:
       ME_CONFIG_BASICAUTH_ENABLED: false
   #    ME_CONFIG_BASICAUTH_USERNAME: mongoexpressuser
   #    ME_CONFIG_BASICAUTH_PASSWORD: mongoexpresspass
-
-volumes:
-  mongodb-data: {}
-    #driver: local
-    #name: mongo-data
-  mongodb-logs: {}
-    #driver: local
-    #name: mongo-logs
 
 networks:
   mongodb-network:
