@@ -1,0 +1,13 @@
+services:
+  open-webui:
+    image: openwebui/open-webui:0.14.0
+    container_name: open-webui
+    network_mode: host
+    environment:
+      - OLLAMA_HOST=127.0.0.1
+    volumes:
+      - open-webui:/app/backend/data
+    restart: always
+
+volumes:
+  open-webui:
